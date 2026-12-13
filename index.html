@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.cdnfonts.com/css/product-sans" rel="stylesheet">
+<title>Skeleton</title>
+<link rel="icon" href="https://raw.githubusercontent.com/IMAGESARCH/AstDiaFavicon/refs/heads/main/AstroDiamondFavicon.png">
+
+<style>
+:root{
+  color-scheme:dark;--glass-appearance:dark;--glass-accent:#4b9eff;
+  --glass-font:"Product Sans",sans-serif;
+  --bg:#070d18;--text:#f2f6ff;--muted:#9eafc2;
+  --panel:rgba(30,30,30,.62);--line:rgba(30,30,30,.18);--gold:#d9ad58;
+}
+*{box-sizing:border-box}
+html,body{width:100%;min-width:0;margin:0;overscroll-behavior:none}
+body{
+  padding:20px;color:var(--text);font-family:"Product Sans",sans-serif;
+  background:linear-gradient(rgba(3,5,18,.48),rgba(3,5,18,.62)),
+  url("https://raw.githubusercontent.com/IMAGESARCH/AstroDiamondBackground/refs/heads/main/1509ccec-5f32-4818-bc39-673fcd32878e.jpeg") center center/cover fixed no-repeat;
+}
+main{width:100%;max-width:1100px;min-width:0;margin:0 auto}
+h1{font-size:27px;margin:12px 0 5px;text-align:center}
+h2{font-size:18px;margin:0 0 12px}
+h5{font-size:13px;font-weight:400;text-align:justify;color:var(--muted);margin:0 0 12px}
+p{color:var(--muted);text-align:justify;line-height:1.5}
+a{color:#8fc5ff}
+.panel{
+  position:relative;overflow:visible;background:var(--panel);
+  border:1px solid var(--line);border-radius:15px;padding:18px;margin:16px 0;
+  backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);
+}
+.logo-header{position:relative;isolation:isolate;display:flow-root;width:100%;padding:20px 0 10px;margin-top:-20px}
+.logo-header:before{content:"";position:absolute;z-index:0;top:0;left:50%;transform:translateX(-50%);width:100vw;height:100%;pointer-events:none;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);mask-image:linear-gradient(to bottom,black 0%,rgba(0,0,0,.8) 45%,rgba(0,0,0,.35) 75%,transparent 100%)}
+.header-logo{position:relative;z-index:1;display:block;width:50%;max-width:50%;height:auto;object-fit:contain;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+input,select{width:100%;padding:11px 13px;border-radius:12px;border:1px solid rgba(180,210,255,.24);background:rgba(100,100,100,.3);color:#444444;font:inherit;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+select:focus,input:focus{outline:none;border-color:rgba(100,100,100,.65);box-shadow:0 0 0 3px rgba(100,100,100,.13)}
+select option{background:#111a2c;color:#444444}
+button,glass-button{font-family:inherit}
+.actions,.period{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:14px}
+.period>div{min-width:125px}
+.frequency-control,.smoothing-control{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.frequency-control select{width:auto}
+glass-button{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:42px;padding:0 16px;border-radius:12px;cursor:pointer;
+  touch-action:none!important;
+  -webkit-user-select:none!important;
+  user-select:none!important;
+  -webkit-touch-callout:none!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+.period > glass-button img{
+  width:20px;height:20px;object-fit:contain;display:block;flex:0 0 20px;
+}
+glass-button:active{transform:scale(.97)}
+glass-button[disabled],
+glass-switch[disabled]{
+  opacity:.35!important;
+  filter:grayscale(.8);
+  pointer-events:none!important;
+  cursor:not-allowed!important;
+  transition:opacity .25s ease,filter .25s ease;
+}
+input:disabled,select:disabled{
+  opacity:.4;filter:grayscale(.7);cursor:not-allowed;
+}
+.status{background:rgba(30,30,30,.72);border:1px solid transparent;border-radius:9px;padding:12px;margin-top:14px;font-size:13px}
+.status.success{color:#00ff00;border-color:#00ff00}
+.status.info{color:#222222;border-color:#222222}
+.status.error{color:#ff0000;border-color:#ff0000}
+.status.warning{color:#ff7f00;border-color:#ff7f00}
+.chart-wrap {
+  overflow-x:auto;
+  background:rgba(30,30,30,.82);
+  border:1px solid var(--line);
+  border-radius:10px;
+  margin-top:15px;
+}
+
+.chart-wrap svg {
+  display:block;
+  width:100%;
+  min-width:0;
+  height:auto;
+}
+
+#chart {
+  width:100%;
+  box-sizing:border-box;
+}
+.legend{font-size:12px;color:var(--muted);margin-top:12px}
+.gold{color:var(--gold)}
+.empty{padding:25px;color:var(--muted);text-align:center}
+.results-scroll{max-height:60vh;overflow:auto;overscroll-behavior:contain;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
+td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);position:sticky;top:0;background:#444444;z-index:2}
+.ad-container{width:100%;display:block;text-align:center}
+.ad-container>summary{display:block;padding:10px;text-align:center;color:gray;cursor:pointer;list-style:none;font-size:13px}
+.ad-container>summary::-webkit-details-marker{display:none}
+.ad-container>summary:before{content:"▶";display:inline-block;margin-right:8px;transition:transform .2s}
+.ad-container[open]>summary:before{transform:rotate(90deg)}
+.ad-container[open]>summary:after{content:"Ocultar publicidad"}
+.ad-container:not([open])>summary:after{content:"Mostrar publicidad"}
+.contenido-script{width:100%;display:flex;justify-content:center}
+.mini-browser{width:300px;height:250px;border:1px solid #ccc;overflow:hidden}
+.mini-browser iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:600px){
+  body{padding:10px}
+  main{max-width:none}
+  .panel{padding:13px}
+  h1{font-size:23px}
+  .header-logo{width:65%;max-width:65%}
+}
+
+#ultimos-videos {
+  width: 100%;
+  font-family: "Product Sans", sans-serif;
+}
+
+#ultimos-videos .video-card {
+  background: rgba(15,27,45,.45);
+  border: 1px solid rgba(180,210,255,.15);
+  border-radius: 12px;
+  padding: 9px;
+  transition: transform .2s ease, background .2s ease;
+}
+
+#ultimos-videos .video-card:active {
+  transform: scale(.98);
+}
+
+.videos-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  width: 100%;
+}
+
+.video-card {
+  width: 100%;
+  max-width: 900px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.video-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+}
+
+/* INDICADOR DE NOVEDAD */
+
+.video-new-dot {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #0000ff;
+  z-index: 10;
+  pointer-events: none;
+  animation: puntoNovedad 1.45s ease-in-out infinite;
+}
+
+@keyframes puntoNovedad {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.5);
+    opacity: 0.7;
+  }
+}
+
+.video-thumb iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-title {
+  margin-top: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.video-date {
+  font-size: 12px;
+  opacity: .65;
+  margin-top: 5px;
+}
+
+/* GRÁFICA RESPONSIVE: ELIMINAR SCROLL HORIZONTAL */
+
+#chart {
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow:hidden;
+  box-sizing:border-box;
+}
+
+#chart svg {
+  display:block;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  height:auto !important;
+}
+</style>
+<style>.ts-sk-root { --ts-sk-color: #555555; background: #333333; }
+.ts-sk-root, .ts-sk-root * { box-sizing: border-box; }
+.ts-sk-root *::before, .ts-sk-root *::after { visibility: hidden !important; }
+.ts-sk-text { color: transparent !important; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; box-decoration-break: clone; -webkit-box-decoration-break: clone; user-select: none; }
+.ts-sk-lines { display: inline; }
+.ts-sk-line { display: inline-block; max-width: 100%; vertical-align: -0.12em; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; user-select: none; }
+.ts-sk-surface { color: transparent !important; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; border-color: transparent !important; box-shadow: none !important; pointer-events: none !important; user-select: none; }
+.ts-sk-text, .ts-sk-line { border-radius: 4px; }
+.ts-sk-text, .ts-sk-line, .ts-sk-surface { animation: ts-sk-pulse 1.25s ease-in-out infinite; }
+@keyframes ts-sk-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .48; } }</style></head><body class="ts-sk-root">
+<main>
+
+  <div class="logo-header">
+    <img class="header-logo ts-sk-surface" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;aspect-ratio:550.00/550.00;">
+  </div>
+
+  <h1><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:194px;height:22px;"></span></span></font></font></h1>
+  <p><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:1100px;height:13px;"></span><br><span class="ts-sk-line" style="width:1100px;height:13px;"></span><br><span class="ts-sk-line" style="width:1010px;height:13px;"></span></span></font></font><br><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:140px;height:13px;"></span></span></font></font><a href="https://grupovenus.com/ayudagraf.htm" target="_blank" rel="noopener noreferrer"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:42px;height:13px;"></span></span></font></font></a><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:8px;height:13px;"></span></span></font></font><br><br><font size="20"><a href="https://grupovenus.com/cursos/#conceptos" target="_blank" rel="noopener noreferrer"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:426px;height:40px;"></span></span></font></font></a></font><br><br><font size="30"><a href="https://oracleweb-gvtransit.netlify.app/" target="_blank" rel="noopener noreferrer"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:884px;height:40px;"></span></span></font></font></a></font><br><br><a href="https://grupovenus.com/AYUDATRANSI.HTM" target="_blank" rel="noopener noreferrer"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:647px;height:13px;"></span></span></font></font></a><br><br><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:110px;height:13px;"></span></span></font></font><a href="https://oracleweb.netlify.app/"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:82px;height:13px;"></span></span></font></font></a><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:8px;height:13px;"></span></span></font></font></p>
+
+  <glass-surface class="panel" radius="15" material="regular" appearance="dark" refraction="24" bezel="12" dispersion="0.12" specular="0.7" tint="rgba(127,127,127,0.12)" interactive="" style="display:block;padding:18px;margin:16px 0;">
+
+    <h2><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:401px;height:15px;"></span></span></font></font></h2>
+    <h5><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:119px;height:11px;"></span></span></font></font></h5>
+
+    <div class="period">
+      <glass-button id="previous">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" height="20" width="auto" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;aspect-ratio:20.00/20.00;">
+      </glass-button>
+
+      <glass-button id="previousDay">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" height="20" width="auto" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;aspect-ratio:20.00/20.00;">
+      </glass-button>
+
+      <div>
+        <label><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:91px;height:10px;"></span></span></font></font></label>
+        <input type="date" id="startDate" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;">
+      </div>
+
+      <glass-button id="nextDay">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" height="20" width="auto" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;aspect-ratio:20.00/20.00;">
+      </glass-button>
+
+      <glass-button id="next">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" height="20" width="auto" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;aspect-ratio:20.00/20.00;">
+      </glass-button>
+
+      <glass-button id="today">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" height="20" width="auto" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;aspect-ratio:20.00/20.00;">
+      </glass-button>
+    </div>
+
+    <div class="period">
+      <div>
+        <label for="orb"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:72px;height:10px;"></span></span></font></font></label>
+        <select id="orb" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;min-height:44px;"></select>
+      </div>
+
+      <div class="frequency-control">
+        <label for="step"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:144px;height:10px;"></span></span></font></font></label>
+        <select id="step" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;min-height:44px;"></select>
+      </div>
+
+      <div class="smoothing-control">
+        <label><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:108px;height:10px;"></span></span></font></font></label>
+        <glass-switch id="graphSmoothing" checked=""></glass-switch>
+      </div>
+      
+            <glass-button id="calculate">
+        <span class="glass-button-label"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:124px;height:13px;"></span></span></font></font></span>
+      </glass-button>
+
+      <glass-button id="refresh">
+        <span class="glass-button-label"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:70px;height:13px;"></span></span></font></font></span>
+      </glass-button>
+    </div>
+
+    <div id="status" class="status info"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:292px;height:11px;"></span></span></font></font></div>
+
+    <div class="legend">
+      <span class="gold"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:39px;height:10px;"></span></span></font></font></span><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:115px;height:10px;"></span></span></font></font></div>
+
+    <div id="chart" class="chart-wrap">
+      <div class="empty"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:246px;height:13px;"></span></span></font></font></div>
+    </div>
+
+    <p class="legend"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:961px;height:10px;"></span></span></font></font><glass-surface class="panel ts-sk-surface" radius="15" material="regular" appearance="dark" refraction="24" bezel="12" dispersion="0.12" specular="0.7" tint="rgba(127,127,127,0.12)" interactive="" style="display:block;padding:18px;margin:16px 0;color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;" aria-hidden="true" tabindex="-1"></glass-surface></p><h2><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:134px;height:15px;"></span></span></font></font></h2>
+    <div class="results-scroll">
+      <div id="results" class="empty"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:153px;height:13px;"></span></span></font></font></div>
+    </div>
+  </glass-surface>
+  
+<glass-surface id="ultimos-videos" class="panel" radius="15" material="regular" appearance="dark" refraction="24" bezel="12" dispersion="0.12" specular="0.7" tint="rgba(30,65,100,0.12)" interactive="" style="display:block;padding:18px;margin:16px 0;">
+  <h2><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:158px;height:15px;"></span></span></font></font></h2>
+
+  <h5><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:417px;height:11px;"></span></span></font></font></h5>
+
+  <div class="videos-grid" id="videos-grid">
+    <div class="empty"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:184px;height:13px;"></span></span></font></font></div>
+  </div>
+</glass-surface>
+
+</main>
+
+
+
+
+
+
+
+
+
+
+
+</body></html>
